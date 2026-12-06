@@ -73,6 +73,7 @@ Todos os comandos são executados na raiz do repositório (PowerShell ou Git Bas
 | Vazão e lag (RNF02) | `bash scripts/medir-ingestao.sh` (Git Bash) |
 | Falha induzida (RF09/RNF04) | `bash scripts/experimento-falha.sh` (recria o índice e reprocessa o tópico) |
 | Latência p50/p95/p99 (RNF01) | `docker compose --profile carga run --rm k6` |
+| Demonstração do 403 (RF25) | `powershell -ExecutionPolicy Bypass -File scripts/demo-403.ps1` (Estudante → 403, Professor → 200; senhas lidas do `.env`, não exibidas) |
 | Validação manual da extração (RNF03) | entre como Professor e abra http://localhost:8000/validacao |
 | Ambiente limpo (RNF07) sem apagar a instalação atual | `docker compose stop`; num clone novo, defina `COMPOSE_PROJECT_NAME=enadelimpo` e `ENADE_REDE=enadelimpo-net` e siga os passos 1–4 (volumes e rede próprios) |
 
