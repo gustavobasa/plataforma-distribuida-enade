@@ -105,7 +105,7 @@ docs/  evidencias/  relatorio/
 - Taxonomia de competências/temas: Portaria Inep nº 289/2023 (arts. 5º e 6º).
 - Usuários LDAP são sintéticos, apenas para teste.
 
-## Limitações conhecidas (honestas)
+## Limitações conhecidas
 - **Anos coletados:** 2021–2023 (84 provas). Edições 2004–2019 e 2025 não foram processadas.
 - **Figuras (RF04):** convertidas sem LLM a partir dos vetores do PDF (`python -m enade.extracao.figuras_vetor`,
   depois `bash scripts/validar-mermaid.sh` e `python -m enade.extracao.figuras_llm aplicar`): 44 diagramas viram
