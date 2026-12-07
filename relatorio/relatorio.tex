@@ -50,6 +50,7 @@ heterogêneos \cite{inepprovas}. O objetivo deste trabalho é transformar esse a
 resiliente e segura, seguindo a arquitetura de cinco camadas do enunciado (ingestão, Kafka, Elasticsearch,
 API/Redis e cliente web) e uma camada transversal de segurança (Kerberos entre serviços e LDAP para usuários).
 O trabalho é individual; todo o código, configurações e evidências estão no repositório
+\url{https://github.com/gustavobasa/plataforma-distribuida-enade}
 (\cod{docker-compose.yml}, \cod{codigo/}, \cod{evidencias/}). As métricas deste texto foram produzidas por
 execução real no ambiente descrito na Seção~\ref{sec:avaliacao}; requisitos não atendidos integralmente são
 apontados explicitamente.
@@ -223,7 +224,7 @@ exibidos no painel analítico.
 
 \section{Cache e Sessão}\label{sec:cache}
 
-\textbf{Cache (RF18).} A chave é \cod{cache:busca:v\{versão\}:\{perfil\}:\{sha256(parâmetros)\}} com TTL de 300\,s.
+\textbf{Cache (RF18).} A chave é \cod{cache:busca:v\{versão\}:\{perfil\}:}\allowbreak\cod{\{sha256(parâmetros)\}} com TTL de 300\,s.
 A invalidação é por versão: o indexer incrementa \cod{indice:versao} no Redis a cada lote indexado, de modo que
 respostas antigas nunca são reutilizadas após uma atualização e expiram pelo TTL; Professores também podem
 invalidar manualmente. Incluir o perfil na chave impede que uma resposta com gabarito seja servida a um
@@ -437,7 +438,7 @@ testes, medições e redação). \textbf{Uso declarado de IA generativa:} um ass
 LLM (Claude Opus 5.5, Anthropic) foi usado como ferramenta de desenvolvimento para gerar e revisar código,
 scripts e documentação, sob supervisão do autor; o custo desse uso não foi medido. Nenhum LLM foi usado no
 pipeline de extração (custo zero), por isso não há taxa de erro de LLM a reportar; a qualidade da extração é
-avaliada pelos indicadores da Seção~\ref{sec:avaliacao} e pela validação manual em andamento.
+avaliada pelos indicadores da Seção~\ref{sec:avaliacao} e pela validação manual de 60 questões (v1.0 e v1.1).
 
 \bibliographystyle{sbc}
 \bibliography{referencias}
