@@ -2,7 +2,7 @@
 
 Legenda: ⬜ não iniciado · 🟡 em andamento · ✅ concluído e testado · 🟠 parcial · ⛔ bloqueado
 
-Última atualização: 2026-11-22 (Fases A–F executadas; pendências listadas no fim)
+Última atualização: 2026-12-06 (todas as fases concluídas; vídeo publicado)
 
 ## Requisitos funcionais
 
@@ -27,12 +27,12 @@ Legenda: ⬜ não iniciado · 🟡 em andamento · ✅ concluído e testado · �
 | RF17 | OpenAPI e status | ✅ | `/docs`, `test_openapi_documentado`, `test_parametro_invalido_422` | 200/201/204/400/401/403/404/409/422/429/503. |
 | RF18 | Cache Redis | ✅ | `test_cache_hit_e_invalidacao`; k6 | TTL 300 s + invalidação por versão do índice + perfil na chave. |
 | RF19 | Carrinho Redis | ✅ | `test_carrinho_e_exportacao` | Por sessão, TTL deslizante, limite 200. |
-| RF20 | Interface web | ✅ | navegação real no navegador (busca, detalhe com KaTeX, gabarito, painel, operação) | Login testado também com senha inválida. Capturas para o vídeo: pendente. |
+| RF20 | Interface web | ✅ | navegação real no navegador (busca, detalhe com KaTeX, gabarito, painel, operação) | Login testado também com senha inválida. Demonstrada no vídeo. |
 | RF21 | Exportação PDF/JSON | ✅ | `test_carrinho_e_exportacao` | PDF com figuras, origem e folha de respostas; JSON completo. |
 | RF22 | Kerberos entre serviços | ✅ | `evidencias/faseE/01-testes-kerberos.txt` (7 testes) | Kafka SASL/GSSAPI + ACLs; ES SPNEGO com autenticação mútua; principal sem papel → 403. Sem TLS (ver limitações). |
 | RF23 | Login LDAP | ✅ | `test_login_invalido_401`, `test_perfis_vindos_do_ldap`, `test_login_injecao_ldap_rejeitada` | Bind direto no OpenLDAP; grupos definem o perfil. |
 | RF24 | Perfis | ✅ | `test_estudante_nao_ve_gabarito_*`, `test_cache_nao_vaza_gabarito_entre_perfis` | Gabarito/padrão de resposta removidos no backend para Estudante. |
-| RF25 | HTTP 403 | ✅ | `test_estudante_rotas_restritas_403` (7 rotas) | Demonstração manual: `scripts/demo-403.ps1` (Estudante 403, Professor 200). Vídeo: pendente. |
+| RF25 | HTTP 403 | ✅ | `test_estudante_rotas_restritas_403` (7 rotas) | Demonstração manual: `scripts/demo-403.ps1` (Estudante 403, Professor 200) e no vídeo (https://www.youtube.com/watch?v=373GSwiWa2Y). |
 
 ## Requisitos não funcionais
 
@@ -64,7 +64,7 @@ Legenda: ⬜ não iniciado · 🟡 em andamento · ✅ concluído e testado · �
 - RF05: acurácia do classificador de competências não medida (poderia entrar na validação manual).
 - Licença trial do Elasticsearch expira em 30 dias (realm Kerberos).
 - Relatório SBC gerado (`relatorio/relatorio.pdf`, 10 páginas), com autor e validação manual (v1.0 e v1.1).
-- Vídeo: gravação depende do usuário. Licença trial do ES expira em 2026-12-22 20:29 UTC.
+- Vídeo publicado: https://www.youtube.com/watch?v=373GSwiWa2Y (4:57). Licença trial do ES expira em 2026-12-22 20:29 UTC.
 
 ## Próxima ação
-1. Usuário: gravar o vídeo antes de 22/12/2026 (expiração da licença trial do ES).
+1. Entregar relatório, link do vídeo e link do repositório.

@@ -5,6 +5,8 @@ INEP, extrai cada questão como um documento estruturado, publica os documentos 
 **Elasticsearch** e oferece uma API REST + interface web com cache e lista de questões no **Redis**, login de usuários
 no **OpenLDAP** e autenticação mútua entre serviços via **Kerberos** (MIT).
 
+- Vídeo de demonstração (até 5 min): https://www.youtube.com/watch?v=373GSwiWa2Y
+- Relatório técnico (modelo SBC): [relatorio/relatorio.pdf](relatorio/relatorio.pdf)
 - Acervo atual: **84 provas (2021, 2022 e 2023) → 3.360 questões**, cada uma com PDF e página de origem.
 - Estado detalhado e evidências de cada requisito: [docs/STATUS.md](docs/STATUS.md).
 - Decisões e justificativas: [docs/DECISOES-ARQUITETURA.md](docs/DECISOES-ARQUITETURA.md) · Plano: [docs/PLANO-DE-EXECUCAO.md](docs/PLANO-DE-EXECUCAO.md).
