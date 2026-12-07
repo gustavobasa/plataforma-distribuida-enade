@@ -425,6 +425,8 @@ Parcial & RF01 (só 2021--2023), RF04 (Mermaid só para diagramas vetoriais; 579
 \end{tabularx}
 \end{table}
 
+A Tabela~\ref{tab:status} resume a situação final: 30 dos 33 requisitos foram concluídos e testados, e os três
+parciais (RF01, RF04 e RF05) têm a limitação descrita nas Seções~\ref{sec:coleta} e~\ref{sec:licoes}.
 A plataforma cumpre o fluxo completo PDF $\to$ extração $\to$ Kafka $\to$ Elasticsearch $\to$ API/Redis $\to$
 web com dados reais e rastreáveis do INEP, autenticação mútua Kerberos entre serviços, login LDAP e perfis com
 negação 403 verificada no backend. Medimos latência p95 de 19,8\,ms (sem cache) e 6,6\,ms (com cache), vazão de
