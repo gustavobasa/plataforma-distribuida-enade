@@ -6,7 +6,7 @@ Estados possíveis: não iniciado, em andamento, concluído e testado, parcial, 
 
 ## Requisitos funcionais
 
-| ID | Requisito | Estado | Evidência | Observação / pendência |
+| ID | Requisito | Estado | Evidência | Observação |
 |---|---|---|---|---|
 | RF01 | Coleta do acervo | Parcial | `evidencias/faseB/01*-coleta*.log`; `enade/coleta.py` | 252 PDFs oficiais (84 provas + 84 gabaritos + 84 padrões de resposta) de **2021, 2022 e 2023**, com URL, tamanho e SHA-256. Anos 2004–2019 e 2025 não coletados (layouts diferentes / escopo de laboratório). PDFs locais: `python -m enade.extracao --local`. |
 | RF02 | Segmentação | Concluído e testado | `evidencias/faseB/03-resumo-extracao.txt`; `testes/test_unitarios.py` | 3.360 questões (40 por prova × 84). Texto-base, enunciado, alternativas e gabarito separados. Validação humana (RNF03): v1.1 com 59/60 questões sem erro. |
@@ -58,13 +58,8 @@ Estados possíveis: não iniciado, em andamento, concluído e testado, parcial, 
 8. **API caía sob carga** ("double free or corruption"): `requests-gssapi` não é thread-safe → cliente ES por thread.
 9. Nome do curso capturado de código de barras → nova heurística de cabeçalho/rodapé.
 
-## Pendências e riscos
-- RNF03: uma questão de Eng. de Produção (b54d5a65) segue sem texto-base separado; validar com amostra nova e outro avaliador daria uma taxa não enviesada.
-- RF04: imagens raster sem texto (579) não têm representação textual (exigiriam OCR/LLM); fidelidade dos 44 diagramas a medir.
-- RF05: acurácia do classificador de competências não medida (poderia entrar na validação manual).
-- Licença trial do Elasticsearch expira em 30 dias (realm Kerberos).
-- Relatório SBC gerado (`relatorio/relatorio.pdf`, 10 páginas), com autor e validação manual (v1.0 e v1.1).
-- Vídeo publicado: https://www.youtube.com/watch?v=373GSwiWa2Y (4:57). Licença trial do ES expira em 2026-12-22 20:29 UTC.
-
-## Próxima ação
-1. Entregar relatório, link do vídeo e link do repositório.
+## Limitações conhecidas
+- RNF03: uma questão de Eng. de Produção (b54d5a65) segue sem texto-base separado. A taxa da v1.1 foi medida na mesma amostra que orientou o ajuste; uma amostra nova com outro avaliador daria uma taxa não enviesada.
+- RF04: imagens raster sem texto (579) não têm representação textual (exigiriam OCR/LLM); a fidelidade dos 44 diagramas Mermaid não foi medida.
+- RF05: a acurácia do classificador de competências não foi medida.
+- O realm Kerberos do Elasticsearch usa a licença trial (30 dias), que expira em 2026-12-22; depois disso a autenticação Kerberos do Elasticsearch deixa de funcionar.
